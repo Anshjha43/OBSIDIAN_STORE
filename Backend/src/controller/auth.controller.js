@@ -1,12 +1,13 @@
 import UserModel from "../models/user.model.js";
 import jwt from "jsonwebtoken";
+import Config from "../config/config.js";
 
 const sendtokenresponse = (user, message, res) => {
   const token = jwt.sign(
     {
       id: user._id,
     },
-    process.env.JWT_SECRET,
+    Config.JWT_SECRET,
     {
       expiresIn: "7d",
     },
@@ -14,6 +15,8 @@ const sendtokenresponse = (user, message, res) => {
 
   res.cookie("token", token, {
     httpOnly: true,
+    secure: Config.NODE_ENV === "production",
+    sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 
@@ -93,25 +96,20 @@ export const Googleauth = async (req, res) => {
     }
 
     // Set JWT cookie (can't use sendtokenresponse here since we need redirect, not JSON)
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+    const token = jwt.sign({ id: user._id }, Config.JWT_SECRET, {
       expiresIn: "7d",
     });
     res.cookie("token", token, {
       httpOnly: true,
+      secure: Config.NODE_ENV === "production",
+      sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
-    console.log({
-      user: req.user.displayName,
-      email: req.user.emails[0].value,
-      googleId: req.user.id,
-      role: req.user.role,
-    });
-
-    res.redirect("http://localhost:5173/");
+    res.redirect(Config.FRONTEND_URL);
   } catch (error) {
     console.error("Error in Google auth controller:", error);
-    res.redirect("http://localhost:5173/login");
+    res.redirect(`${Config.FRONTEND_URL}/login`);
   }
 };
 
@@ -132,7 +130,7 @@ export const logout = async (req, res) => {
   try {
     res.clearCookie("token");
 
-    res.redirect("http://localhost:5173/");
+    res.redirect(Config.FRONTEND_URL);
   } catch (error) {
     console.error("Error in logout controller:", error);
     res.status(500).json({ message: "Server error" });

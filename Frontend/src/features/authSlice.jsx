@@ -10,7 +10,6 @@ export const authSlice = createSlice({
 
   reducers: {
     Setuser: (state, action) => {
-      console.log("Payload:", action.payload);
       state.user = action.payload;
     },
     Setloading: (state, action) => {

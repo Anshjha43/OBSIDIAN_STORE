@@ -13,6 +13,7 @@ import {
 } from "../validation/auth.validation.js";
 import { Googleauth } from "../controller/auth.controller.js";
 import passport from "passport";
+import Config from "../config/config.js";
 
 const router = Router();
 
@@ -26,7 +27,7 @@ router.get(
 router.get(
   "/google/callback",
   passport.authenticate("google", {
-    failureRedirect: "http://localhost:5173/login",
+    failureRedirect: `${Config.FRONTEND_URL}/login`,
     session: false,
   }),
   Googleauth,

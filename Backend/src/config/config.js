@@ -27,6 +27,9 @@ const Config = {
   IMAGEKIT_URL_ENDPOINT: process.env.IMAGEKIT_URL_ENDPOINT,
   RAZORPAY_TEST_KEY: process.env.RAZORPAY_TEST_KEY,
   RAZORPAY_TEST_SECRET: process.env.RAZORPAY_TEST_SECRET,
+  FRONTEND_URL: process.env.FRONTEND_URL || "http://localhost:5173",
+  GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL || "http://localhost:3000/api/auth/google/callback",
+  NODE_ENV: process.env.NODE_ENV || "development",
 };
 
 export default Config;

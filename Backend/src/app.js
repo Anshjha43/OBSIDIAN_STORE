@@ -20,13 +20,18 @@ passport.use(
     {
       clientID: Config.GOOGLE_CLIENT_ID,
       clientSecret: Config.GOOGLE_CLIENT_SECRET,
-      callbackURL: "http://localhost:3000/api/auth/google/callback",
+      callbackURL: Config.GOOGLE_CALLBACK_URL,
     },
     (accessToken, refreshToken, profile, done) => {
       return done(null, profile);
     },
   ),
 );
+
+// Health check endpoint for Docker / load balancers
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
 
 app.use("/api/auth", router);
 app.use("/api/products", Productrouter);
