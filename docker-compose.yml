@@ -1,0 +1,49 @@
+services:
+  # ──── Backend API ────
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: dockerfile
+    container_name: snitch-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./Backend/.env
+    networks:
+      - snitch-network
+    depends_on:
+      - mongo
+
+  # ──── Frontend (nginx) ────
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: snitch-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    networks:
+      - snitch-network
+    depends_on:
+      - backend
+
+  # ──── MongoDB ────
+  mongo:
+    image: mongo:7
+    container_name: snitch-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - snitch-network
+
+networks:
+  snitch-network:
+    driver: bridge
+
+volumes:
+  mongo-data:

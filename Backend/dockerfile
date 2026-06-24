@@ -1,0 +1,43 @@
+# ---- Backend Dockerfile ----
+# Multi-stage build for a lean production image
+
+# Stage 1: Install dependencies
+FROM node:20-alpine AS deps
+
+WORKDIR /app
+
+# Copy package manifests first for better layer caching
+COPY package.json package-lock.json ./
+
+# Install only production dependencies
+RUN npm ci --omit=dev
+
+# Stage 2: Production image
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+# Create a non-root user for security
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
+# Copy installed node_modules from deps stage
+COPY --from=deps /app/node_modules ./node_modules
+
+# Copy application source code
+COPY . .
+
+# Remove .env from the image — secrets should be injected at runtime
+RUN rm -f .env
+
+# Switch to non-root user
+USER appuser
+
+# Expose the backend port
+EXPOSE 3000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:3000/api || exit 1
+
+# Start the server (production mode, not nodemon)
+CMD ["node", "server.js"]

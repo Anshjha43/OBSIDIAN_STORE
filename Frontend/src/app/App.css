@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* ── Quiet Noir Color Palette ── */
+  --color-obsidian: #0A0A0A;
+  --color-charcoal: #131313;
+  --color-slate: #1B1C1C;
+  --color-slate-light: #262626;
+  --color-surface: #1F2020;
+  --color-surface-high: #2A2A2A;
+  --color-surface-highest: #353535;
+  --color-ecru: #F5F0EB;
+  --color-ecru-muted: #C4C7C7;
+  --color-champagne: #C9A96E;
+  --color-champagne-light: #E4C285;
+  --color-champagne-dim: #917540;
+  --color-outline: #8E9192;
+  --color-outline-variant: #444748;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+
+  /* ── Typography ── */
+  --font-serif: 'Bodoni Moda', serif;
+  --font-sans: 'Hanken Grotesk', sans-serif;
+  --font-display: 'Bodoni Moda', serif;
+  --font-label: 'Hanken Grotesk', sans-serif;
+  --font-body: 'Hanken Grotesk', sans-serif;
+
+  /* ── Letter Spacing ── */
+  --tracking-ultra: 0.2em;
+  --tracking-logo: 0.3em;
+}
+
+/* ── Autofill override for dark inputs ── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #131313 inset !important;
+  -webkit-text-fill-color: #F5F0EB !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ── Selection styling ── */
+::selection {
+  background-color: #C9A96E;
+  color: #0A0A0A;
+}
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444748;
+}
+
+/* ── Custom Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
