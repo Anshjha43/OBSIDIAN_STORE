@@ -16,7 +16,10 @@ const Home = () => {
   const allproducts = useSelector((state) => state.product.allProducts);
   const user = useSelector((state) => state.auth.user);
   const cartItems = useSelector((state) => state.cart.items) || [];
-  const cartCount = cartItems.reduce((acc, item) => acc + (item.quentity || 0), 0);
+  const cartCount = cartItems.reduce(
+    (acc, item) => acc + (item.quentity || 0),
+    0,
+  );
   const { handleAllProducts } = useProduct();
   const { handleLogout } = useAuth();
   const navigate = useNavigate();
@@ -53,7 +56,7 @@ const Home = () => {
           to="/"
           className="font-sans text-2xl font-light tracking-logo text-ecru"
         >
-          SNITCH
+          OBSIDIAN
         </Link>
 
         {/* Center nav links */}
@@ -149,7 +152,7 @@ const Home = () => {
         ════════════════════════════════════════════ */}
         <section className="h-[80vh] w-full flex flex-col items-center justify-center bg-obsidian px-6 text-center">
           <h1 className="font-serif text-[18vw] md:text-[140px] leading-none text-ecru mb-6 select-none">
-            SNITCH
+            OBSIDIAN
           </h1>
           <div className="w-16 h-px bg-outline-variant/30 mb-6" />
           <p className="font-label uppercase tracking-logo text-xs md:text-sm text-ecru-muted max-w-xs">
@@ -280,10 +283,10 @@ const Home = () => {
           {/* Brand + Copyright */}
           <div className="flex flex-col items-center md:items-start gap-2">
             <span className="font-sans text-lg tracking-logo text-ecru">
-              SNITCH
+              OBSIDIAN
             </span>
             <p className="font-label uppercase tracking-ultra text-[10px] text-ecru-muted">
-              © 2026 SNITCH. ALL RIGHTS RESERVED.
+              © 2026 OBSIDIAN. ALL RIGHTS RESERVED.
             </p>
           </div>
 

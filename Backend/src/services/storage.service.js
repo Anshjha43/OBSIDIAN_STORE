@@ -7,7 +7,7 @@ const imagekitInstance = new ImageKit({
   urlEndpoint: Config.IMAGEKIT_URL_ENDPOINT,
 });
 
-export const uploadImage = async ({ buffer, filename, folder = "Snitch" }) => {
+export const uploadImage = async ({ buffer, filename, folder = "Obsidian" }) => {
   try {
     const file = await toFile(buffer, filename);
 

@@ -96,7 +96,7 @@ export const Createproduct = () => {
         {/* Brand Header */}
         <header className="mb-6 text-center">
           <h1 className="font-serif text-ecru text-4xl md:text-5xl tracking-[-0.02em] leading-[1.1]">
-            SNITCH
+            OBSIDIAN
           </h1>
           <p className="font-sans text-ecru-muted text-sm mt-2 tracking-[0.01em] leading-relaxed">
             List a new product to your collection.

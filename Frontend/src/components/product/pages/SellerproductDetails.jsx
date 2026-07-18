@@ -167,7 +167,7 @@ export default function SellerproductDetails() {
             to="/"
             className="font-sans text-2xl font-light tracking-logo text-ecru"
           >
-            SNITCH
+            OBSIDIAN
           </Link>
         </nav>
         <main className="pt-32 pb-16 px-6 md:px-12 max-w-[1440px] mx-auto">
@@ -213,7 +213,7 @@ export default function SellerproductDetails() {
           to="/"
           className="font-sans text-2xl font-light tracking-logo text-ecru"
         >
-          SNITCH
+          OBSIDIAN
         </Link>
 
         <div className="flex items-center gap-6">
@@ -909,7 +909,7 @@ export default function SellerproductDetails() {
       ════════════════════════════════════════════ */}
       <footer className="border-t border-outline-variant/10 py-10 lg:py-12 flex flex-col items-center gap-6">
         <span className="font-sans text-ecru text-lg tracking-logo">
-          SNITCH
+          OBSIDIAN
         </span>
         <div className="flex gap-8 lg:gap-12">
           <a
@@ -932,7 +932,7 @@ export default function SellerproductDetails() {
           </a>
         </div>
         <p className="font-label uppercase tracking-ultra text-[10px] text-ecru-muted">
-          © 2026 SNITCH. ALL RIGHTS RESERVED.
+          © 2026 OBSIDIAN. ALL RIGHTS RESERVED.
         </p>
       </footer>
     </div>

@@ -55,7 +55,7 @@ const SellerDashboard = () => {
       <nav className="bg-obsidian/95 backdrop-blur-xl border-b border-outline-variant/20 flex justify-between items-center w-full px-8 md:px-12 h-20 fixed top-0 z-50">
         {/* Brand */}
         <Link to="/" className="font-sans text-2xl font-light tracking-logo text-ecru">
-          SNITCH
+          OBSIDIAN
         </Link>
 
         {/* Right: user info */}
@@ -228,7 +228,7 @@ const SellerDashboard = () => {
       ════════════════════════════════════════════ */}
       <footer className="border-t border-outline-variant/10 py-10 lg:py-12 flex flex-col items-center gap-6">
         <span className="font-sans text-ecru text-lg tracking-logo">
-          SNITCH
+          OBSIDIAN
         </span>
         <div className="flex gap-8 lg:gap-12">
           <a href="#" className="font-label uppercase tracking-ultra text-[10px] text-ecru-muted hover:text-champagne transition-colors duration-300">
@@ -242,7 +242,7 @@ const SellerDashboard = () => {
           </a>
         </div>
         <p className="font-label uppercase tracking-ultra text-[10px] text-ecru-muted">
-          © 2026 SNITCH. ALL RIGHTS RESERVED.
+          © 2026 OBSIDIAN. ALL RIGHTS RESERVED.
         </p>
       </footer>
     </div>

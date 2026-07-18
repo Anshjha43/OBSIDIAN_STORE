@@ -73,7 +73,7 @@ const Cart = () => {
         key: "rzp_test_T3YM5XbNnauRyG",
         amount: payment.price * 100, // Amount in paise
         currency: "INR",
-        name: "Snitch",
+        name: "Obsidian",
         description: "Payment for your order",
         order_id: payment.razorpay.orderId,
         handler: async (response) => {
@@ -113,7 +113,7 @@ const Cart = () => {
             to="/"
             className="font-sans text-2xl font-light tracking-logo text-ecru"
           >
-            SNITCH
+            OBSIDIAN
           </Link>
         </nav>
         <main className="pt-32 pb-20 max-w-[1200px] mx-auto px-8">
@@ -155,7 +155,7 @@ const Cart = () => {
             to="/"
             className="font-sans text-2xl font-light tracking-logo text-ecru"
           >
-            SNITCH
+            OBSIDIAN
           </Link>
           <div className="flex items-center gap-6">
             {user ? (
@@ -232,7 +232,7 @@ const Cart = () => {
           to="/"
           className="font-sans text-2xl font-light tracking-logo text-ecru"
         >
-          SNITCH
+          OBSIDIAN
         </Link>
 
         {/* Center nav links */}
@@ -617,10 +617,10 @@ const Cart = () => {
         <div className="flex flex-col md:flex-row justify-between items-center gap-8 max-w-[1440px] mx-auto">
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link to="/" className="font-sans text-lg tracking-logo text-ecru">
-              SNITCH
+              OBSIDIAN
             </Link>
             <p className="font-label uppercase tracking-ultra text-[10px] text-ecru-muted">
-              © 2026 SNITCH. ALL RIGHTS RESERVED.
+              © 2026 OBSIDIAN. ALL RIGHTS RESERVED.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-8 lg:gap-12">

@@ -21,7 +21,10 @@ const ProductDetails = () => {
   const product = useSelector((state) => state.product.productDetails);
   const user = useSelector((state) => state.auth.user);
   const cartItems = useSelector((state) => state.cart.items) || [];
-  const cartCount = cartItems.reduce((acc, item) => acc + (item.quentity || 0), 0);
+  const cartCount = cartItems.reduce(
+    (acc, item) => acc + (item.quentity || 0),
+    0,
+  );
 
   const onLogout = async () => {
     await handleLogout();
@@ -80,7 +83,7 @@ const ProductDetails = () => {
             to="/"
             className="font-sans text-2xl font-light tracking-logo text-ecru"
           >
-            SNITCH
+            OBSIDIAN
           </Link>
         </nav>
 
@@ -147,7 +150,7 @@ const ProductDetails = () => {
           to="/"
           className="font-sans text-2xl font-light tracking-logo text-ecru"
         >
-          SNITCH
+          OBSIDIAN
         </Link>
 
         {/* Center nav links */}
@@ -775,10 +778,10 @@ const ProductDetails = () => {
           {/* Brand + Copyright */}
           <div className="flex flex-col items-center md:items-start gap-2">
             <Link to="/" className="font-sans text-lg tracking-logo text-ecru">
-              SNITCH
+              OBSIDIAN
             </Link>
             <p className="font-label uppercase tracking-ultra text-[10px] text-ecru-muted">
-              © 2026 SNITCH. ALL RIGHTS RESERVED.
+              © 2026 OBSIDIAN. ALL RIGHTS RESERVED.
             </p>
           </div>
 

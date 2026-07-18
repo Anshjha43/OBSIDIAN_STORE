@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import heroImage from "../../../assets/snitch-login-hero.png";
+import heroImage from "../../../assets/obsidian-login-hero.png";
 import { useAuth } from "../hook/auth.hook.jsx";
 import { useNavigate } from "react-router-dom";
 const Login = () => {
@@ -43,7 +43,7 @@ const Login = () => {
       <div className="hidden lg:block lg:w-1/2 relative bg-charcoal overflow-hidden">
         <img
           src={heroImage}
-          alt="Snitch fashion editorial"
+          alt="Obsidian fashion editorial"
           className="absolute inset-0 w-full h-full object-cover object-center scale-105 transition-transform duration-[8000ms] ease-out hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian/50 via-obsidian/20 to-transparent" />
@@ -63,7 +63,7 @@ const Login = () => {
           {/* Brand Header */}
           <header className="mb-10 text-center lg:text-left">
             <h1 className="font-serif text-ecru text-4xl md:text-5xl tracking-[-0.02em] leading-[1.1]">
-              SNITCH
+              OBSIDIAN
             </h1>
             <p className="font-sans text-ecru-muted text-sm mt-3 tracking-[0.01em] leading-relaxed">
               Welcome back. Sign in to your account.

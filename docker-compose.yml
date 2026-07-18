@@ -4,14 +4,14 @@ services:
     build:
       context: ./Backend
       dockerfile: dockerfile
-    container_name: snitch-backend
+    container_name: obsidian-backend
     restart: unless-stopped
     ports:
       - "3000:3000"
     env_file:
       - ./Backend/.env
     networks:
-      - snitch-network
+      - obsidian-network
     depends_on:
       - mongo
 
@@ -20,29 +20,29 @@ services:
     build:
       context: ./Frontend
       dockerfile: Dockerfile
-    container_name: snitch-frontend
+    container_name: obsidian-frontend
     restart: unless-stopped
     ports:
       - "80:80"
     networks:
-      - snitch-network
+      - obsidian-network
     depends_on:
       - backend
 
   # ──── MongoDB ────
   mongo:
     image: mongo:7
-    container_name: snitch-mongo
+    container_name: obsidian-mongo
     restart: unless-stopped
     ports:
       - "27017:27017"
     volumes:
       - mongo-data:/data/db
     networks:
-      - snitch-network
+      - obsidian-network
 
 networks:
-  snitch-network:
+  obsidian-network:
     driver: bridge
 
 volumes:
